@@ -1,0 +1,31 @@
+# WRP Platform (Monorepo)
+
+This repository holds the **shared core** and **two intake workflows** (bulk/spreadsheet states and portal states) for Wealth Recovery Partners.
+
+## Structure
+- `apps/` — services & jobs
+  - `linker/` — shared record-linking (dedupe) service
+  - `tracing/` — address tracing service (vendor-agnostic)
+  - `ingest/` — bulk-state file ingestion
+  - `portal/` — portal-only state collectors (respect ToS)
+- `supabase/` — SQL schema & migrations
+- `n8n/` — exported workflows (JSON), webhook specs
+- `retool/` — exported Retool resources (no secrets)
+- `lob/` — letter template sources (no sensitive PDFs)
+- `docs/` — runbooks, state playbooks, architecture
+- `.github/` — workflows, issue/PR templates, CODEOWNERS
+
+## Principles
+- **One shared core**: linker, tracing, compliance, KPIs.
+- **Owner-only finance** lives in a **separate private repo**.
+- **No secrets** in code. Use `.env` locally and GitHub Secrets in CI.
+
+## Getting Started
+1. Copy `.env.example` to `.env` and fill local values.
+2. Create a Python venv and install `requirements.txt` in each `apps/*` if present.
+3. For n8n/Retool, import the JSON exports; set credentials **manually**.
+
+## Security
+- Enforce **2FA** on the org.
+- Turn on **secret scanning** and **Dependabot alerts**.
+- Use **branch protection** on `main` (PR + review + checks).
